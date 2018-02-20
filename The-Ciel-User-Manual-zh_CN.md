@@ -46,3 +46,13 @@ Ciel 有以下基本指令
 ## 附注
 
 无论是 `shell`、`rawcmd` 还是运行插件，Ciel 都会传递三个标准管道，以及程序的错误返回码。
+
+## 已知问题
+
+ciel（<=v0.6.4）底层调用的 systemd-run 启动的环境，没有进行 login 操作。
+
+https://github.com/AOSC-Dev/ciel-driver/blob/78d19330333740e6f05ada39775dba58adf479d5/systemd.go#L152
+
+直接导致的后果是缺失 `$LOGNAME $HOME $SHELL $MAIL` 四个环境变量，详见 login 命令的 man 页面。
+
+将在未来的版本中修复该问题。
